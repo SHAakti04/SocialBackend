@@ -5,7 +5,9 @@ const connectDB = require('./config/db')
 
 const app = express()
 connectDB()
-
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 app.use(cors({
   origin: process.env.CLIENT_URL,
   credentials: true
